@@ -10,8 +10,8 @@ skills は、リポジトリごとに異なりうる値を、差し込み点の�
 | 基準ブランチ | Pull Request の取り込み先 | `main` |
 | マージ方式 | Pull Request の取り込み方と、取り込んだコミットの件名と本文 | merge commit。件名と本文は Pull Request のタイトルと説明。意図して分けたコミットと完了の記録の両方を履歴に残すため |
 | ブランチ名 | issue からブランチ名を作る規則 | Conventional Branch の `<type>/issue-<番号>-<短い名前>`。type は種類のラベルから選ぶ（`kind:feature` と、構成を足す `kind:infrastructure` は `feature`、`kind:bugfix` は `bugfix`、それ以外は `chore`） |
-| ラベル | 種類、優先度、リスク、準備状態の語彙 | 下の[ラベル](#ラベル) |
-| Project | かんばんに使う GitHub Project の所有者と番号、Status の値 | 使わない。使う場合の Status は GitHub のテンプレートの `Todo`、`In Progress`、`Done` |
+| ラベル | 種類、優先度、リスク、状態の語彙 | 下の[ラベル](#ラベル) |
+| Project | かんばんに使う GitHub Project の所有者と番号 | 使わない。使う場合は Status に `Draft`、`Waiting`、`Ready`、`In Progress`、`Done` を置き、状態はラベルではなく Status で表す。同じ状態を二か所で持たないため |
 | issue の写し | 全 issue をローカルに書き出したファイルと、それを更新するコマンド。起票時の重複探しを `rg` で行うため | なし（`gh issue list --search` で探す） |
 | 公開状態 | 既存の利用者が頼る振る舞いがあるか | あるものとして扱い、既存コードを変える前に特性化テストで固定する。ないと誤って扱うと、利用者が頼る振る舞いを宣言なしに変えてしまうため |
 | 局所検査 | 一つのテストやパッケージを検査するコマンド | なし |
@@ -32,7 +32,8 @@ skills は、リポジトリごとに異なりうる値を、差し込み点の�
 | 種類 | 下の[種類](#種類)の `kind:` のラベル |
 | 優先度 | `priority:p1`（次に着手する）、`priority:p2`（予定に入れる）、`priority:p3`（余裕があれば） |
 | リスク | `risk:low`、`risk:medium`、`risk:high`、`risk:critical`。`spec-first-workflow` の証拠の要件の 4 段階に対応する |
-| 準備状態 | `draft`（着手前に決めることが残る）。付いていない issue は着手できる |
+| 状態 | open の issue に一つ付ける。`draft`（範囲や完了条件が固まっていない、または問いが残る）、`waiting`（ほかの人の回答や外部の事情を待ち、こちらから進められない）、`ready`（着手できる）。Project を使うなら付けない |
+| 人手 | `manual`（人の判断、権限、手作業が要る）。状態とは別の軸なので、Project を使っても付ける。人が済ませたら外す |
 
 起票や着手で使うラベルがリポジトリになければ、`gh label create` で作る。
 GitHub のデフォルトのラベル（`bug`、`enhancement`、`documentation` など）は使わない。
