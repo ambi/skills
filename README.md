@@ -10,7 +10,7 @@
 | [`spec-first-workflow`](skills/spec-first-workflow/SKILL.md) | 開発サイクル、証拠の要件、テスト方針、既存コードの変更、仕様にない振る舞いの分類を確かめるとき。ほかの skill が参照する |
 | [`design-guidelines`](skills/design-guidelines/SKILL.md) | モジュールの境界、依存、型、作用、失敗、HTTP API を設計するとき。コードを書く、レビューするとき |
 | [`new-issue`](skills/new-issue/SKILL.md) | 一つの作業を issue として起票するとき |
-| [`resolve-issue`](skills/resolve-issue/SKILL.md) | issue に取り組み、成果物を完了条件まで仕上げるとき。成果物の種類（ソフトウェアの変更、運用作業、文書）ごとに進め方を分ける |
+| [`work-on-issue`](skills/work-on-issue/SKILL.md) | issue に取り組み、成果物を完了条件まで仕上げるとき。成果物の種類（ソフトウェアの変更、運用作業、文書）ごとに進め方を分ける |
 | [`merge-without-pr`](skills/merge-without-pr/SKILL.md) | 個人の開発や小さな直しで、Pull Request を作らずに作業ブランチを基準ブランチへ取り込むとき |
 | [`spec-change`](skills/spec-change/SKILL.md) | 実装の前に仕様を変えるとき |
 | [`update-design`](skills/update-design/SKILL.md) | 構造、境界、技術の変更を現在状態の設計文書へ反映するとき |
@@ -40,7 +40,7 @@ issue と Pull Request は作業の履歴であり、現在の仕様と設計の
 
 ```sh
 git clone https://github.com/ambi/skills.git ~/.local/share/agent-skills/skills
-for s in spec-first-workflow design-guidelines new-issue resolve-issue merge-without-pr spec-change update-design; do
+for s in spec-first-workflow design-guidelines new-issue work-on-issue merge-without-pr spec-change update-design; do
   ln -s ~/.local/share/agent-skills/skills/skills/$s ~/.agents/skills/$s
 done
 ```

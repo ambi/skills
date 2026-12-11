@@ -1,5 +1,5 @@
 ---
-name: resolve-issue
+name: work-on-issue
 description: GitHub issue に取り組み、成果物を完了条件まで仕上げて issue へ結ぶ。コード、運用、インフラ、設計、企画、資料など種類を問わない。issue 番号を示して着手して、進めて、対応してと頼まれたときに使う。
 ---
 

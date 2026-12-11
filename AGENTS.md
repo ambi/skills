@@ -1,7 +1,7 @@
 # エージェント指示
 
 エージェントが利用者へ向けて書く文章は日本語にする。
-このリポジトリの作業は、ここにある `new-issue` と `resolve-issue` で issue として進める。
+このリポジトリの作業は、ここにある `new-issue` と `work-on-issue` で issue として進める。
 skill を変えるときは、変える skill と、それを名前やリンクで参照する skill と README を一緒に直す。
 
 ## 開発プロセスの設定

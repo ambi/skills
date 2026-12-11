@@ -25,7 +25,7 @@ description: 作業ブランチを Pull Request を作らずに手元で基準�
    | squash | `git merge --squash <ブランチ>` の後、`git commit -F <メッセージのファイル>` |
    | rebase | 作業ブランチを基準ブランチの上へ rebase し、`git merge --ff-only <ブランチ>` |
 
-   メッセージの件名と本文は、`resolve-issue` の Pull Request の形式のタイトルと説明と同じにする。
+   メッセージの件名と本文は、`work-on-issue` の Pull Request の形式のタイトルと説明と同じにする。
    issue を解決するなら、本文に `Resolves #<番号>` を書く。既定のブランチへ push されると、GitHub が issue を閉じる。
    言語は issue と同じにし、issue がなければリポジトリのコミットメッセージの言語にする。
 3. 取り込んだ結果で、集約検査を一度だけ実行する。複数のブランチを続けて取り込むときは、すべて取り込んでから一度実行する。
