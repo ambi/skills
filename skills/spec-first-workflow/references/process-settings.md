@@ -12,6 +12,7 @@ skills は、リポジトリごとに異なりうる値を、差し込み点の�
 | ブランチ名 | issue からブランチ名を作る規則 | Conventional Branch の `<type>/issue-<番号>-<短い名前>`。type は種類のラベルから選ぶ（`kind:feature` と、構成を足す `kind:infrastructure` は `feature`、`kind:bugfix` は `bugfix`、それ以外は `chore`） |
 | ラベル | 種類、優先度、リスク、準備状態の語彙 | 下の[ラベル](#ラベル) |
 | Project | かんばんに使う GitHub Project の所有者と番号、Status の値 | 使わない。使う場合の Status は GitHub のテンプレートの `Todo`、`In Progress`、`Done` |
+| issue の写し | 全 issue をローカルに書き出したファイルと、それを更新するコマンド。起票時の重複探しを `rg` で行うため | なし（`gh issue list --search` で探す） |
 | 公開状態 | 既存の利用者が頼る振る舞いがあるか | あるものとして扱い、既存コードを変える前に特性化テストで固定する。ないと誤って扱うと、利用者が頼る振る舞いを宣言なしに変えてしまうため |
 | 局所検査 | 一つのテストやパッケージを検査するコマンド | なし |
 | 集約検査 | Pull Request の前に通す検査のコマンド | なし |
