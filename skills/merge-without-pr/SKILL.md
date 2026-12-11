@@ -1,6 +1,6 @@
 ---
 name: merge-without-pr
-description: 作業ブランチを Pull Request を作らずに手元で基準ブランチへ取り込み、ブランチを片付ける。個人の開発やレビューの要らない小さな直しで、PR なしで main に入れて、ブランチを取り込んでと頼まれたときに使う。
+description: 作業ブランチを Pull Request なしで手元の基準ブランチへ取り込み、ブランチを片付ける。PR なしで main に入れて、ブランチを取り込んでと頼まれたときに使う。
 ---
 
 # Pull Request なしの取り込み
