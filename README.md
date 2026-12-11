@@ -8,7 +8,7 @@
 | skill | 使う場面 |
 | --- | --- |
 | [`spec-first-workflow`](skills/spec-first-workflow/SKILL.md) | 開発サイクル、証拠の要件、テスト方針、既存コードの変更、仕様にない振る舞いの分類を確かめるとき。ほかの skill が参照する |
-| [`design-guidelines`](skills/design-guidelines/SKILL.md) | モジュールの境界、依存、型、作用、失敗を設計するとき。コードを書く、レビューするとき |
+| [`design-guidelines`](skills/design-guidelines/SKILL.md) | モジュールの境界、依存、型、作用、失敗、HTTP API を設計するとき。コードを書く、レビューするとき |
 | [`new-issue`](skills/new-issue/SKILL.md) | 一つの作業を issue として起票するとき |
 | [`resolve-issue`](skills/resolve-issue/SKILL.md) | issue に取り組み、成果物を完了条件まで仕上げるとき。成果物の種類（ソフトウェアの変更、運用作業、文書）ごとに進め方を分ける |
 | [`spec-change`](skills/spec-change/SKILL.md) | 実装の前に仕様を変えるとき |
@@ -64,10 +64,5 @@ skills は具体的なコマンドやパスを書かず、次の差し込み点�
 | 仕様の置き場所 | 規範仕様の文書と、その形式を定める文書 | `docs/specs/` |
 | 規範 ID | 要件や例の ID の形式と、テストから ID を引用する構文 | テスト関数の直前の注釈 |
 | インターフェース定義 | 公開契約を書く言語と、派生物を再生成するコマンド | OpenAPI、Protocol Buffers |
-| 設計文書 | 現在状態の設計を置く文書と、どの事実をどの文書が持つかの割り当て。`design-guidelines` より具体的な規則（層の名前、依存規則、API の規則）もここに置く | `docs/design/` |
+| 設計文書 | 現在状態の設計を置く文書と、どの事実をどの文書が持つかの割り当て。`design-guidelines` より具体的な規則（層の名前、依存規則、API の区分、規則の担保手段と適用状況）もここに置く | `docs/design/` |
 | 公開状態 | 既存の利用者が頼る振る舞いがあるか。あれば、既存コードを変える前に特性化テストで固定する | `unpublished`、`published` |
-
-## 範囲
-
-HTTP API の設計規則（リソースの命名、ステータスコード、エラーの形式、ページング、冪等性）は、まだ含めていない。
-利用するリポジトリの設計文書に置く。
