@@ -9,7 +9,7 @@
 | --- | --- |
 | [`spec-first-workflow`](skills/spec-first-workflow/SKILL.md) | 開発サイクル、証拠の要件、テスト方針、既存コードの変更、仕様にない振る舞いの分類を確かめるとき。ほかの skill が参照する |
 | [`design-guidelines`](skills/design-guidelines/SKILL.md) | モジュールの境界、依存、型、作用、失敗、HTTP API を設計するとき。コードを書く、レビューするとき |
-| [`new-issue`](skills/new-issue/SKILL.md) | 一つの作業を issue として起票するとき |
+| [`new-issue`](skills/new-issue/SKILL.md) | 一つの作業を issue にするとき（既定では下書きを書く） |
 | [`work-on-issue`](skills/work-on-issue/SKILL.md) | issue に取り組み、成果物を完了条件まで仕上げるとき。成果物の種類（ソフトウェアの変更、運用作業、文書）ごとに進め方を分ける |
 | [`merge-without-pr`](skills/merge-without-pr/SKILL.md) | 個人の開発や小さな直しで、Pull Request を作らずに作業ブランチを基準ブランチへ取り込むとき |
 | [`spec-change`](skills/spec-change/SKILL.md) | 実装の前に仕様を変えるとき |
