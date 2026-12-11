@@ -6,7 +6,7 @@ description: 一つの作業を GitHub issue として起票し、規模を確�
 # issue の起票
 
 一つの issue は、独立して受け入れられる一つの成果を扱い、待ち時間を除いて長くても数日の作業で完了できる大きさにする。
-コマンド、ラベル、Project は、`AGENTS.md` の `## 開発プロセスの設定` の値を使う。
+ラベルと Project は、開発プロセスの設定（`spec-first-workflow`）の値を使う。
 起票先は、`gh repo view --json nameWithOwner` が示すリポジトリか、利用者が指定したリポジトリに限る。
 
 ## 1. 既存の issue との関係を決める
@@ -62,13 +62,13 @@ not planned として close された issue があれば、その理由を読み
 
 ```sh
 gh issue create --title '<タイトル>' --body-file <ファイル> \
-  --label <ラベル> --project '<Project のタイトル>' \
-  [--type <種類>] [--parent <親の番号>] [--blocked-by <番号,...>]
+  --label <種類>,<優先度>,<リスク> \
+  [--project '<Project のタイトル>'] [--parent <親の番号>] [--blocked-by <番号,...>]
 ```
 
-- 種類は、リポジトリが issue の種類（Issue Types）を使っていれば `--type`、使っていなければラベルで示す。
+- 種類、優先度、リスクのラベルを一つずつ付ける。
 - 未解決の問いが残る issue には、準備状態のラベル（着手前に決めることが残る）を付ける。
-- Project で Status を設定しない運用なら、初期値は `Todo` のままにする。優先度や種類のフィールドが Project にあれば、`gh project item-edit` でラベルと同じ値を設定する。
+- Project を使う設定なら `--project` で載せる。Status を設定しない運用なら、初期値は `Todo` のままにする。優先度や種類のフィールドが Project にあれば、`gh project item-edit` でラベルと同じ値を設定する。
 - 分割した場合は、親を先に起票し、sub-issue を依存の順に起票する。
 
 最後に、起票した issue の URL と、分割や吸収をしたならその関係を利用者に示す。

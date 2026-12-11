@@ -5,7 +5,7 @@ description: GitHub issue に取り組み、成果物を完了条件まで仕上
 
 # issue に取り組む
 
-コマンド、パス、ラベル、Project は、`AGENTS.md` の `## 開発プロセスの設定` の値を使う。
+ブランチ、マージ方式、コマンド、パス、ラベル、Project は、開発プロセスの設定（`spec-first-workflow`）の値を使う。
 取り組む issue の本文、コメント、担当、Project のフィールドは、この skill の中で更新してよい。
 push、Pull Request の作成、issue の close、ほかの issue の変更は、利用者が明示したときだけ行う。
 
@@ -34,6 +34,9 @@ push、Pull Request の作成、issue の close、ほかの issue の変更は�
 | リポジトリのコード、仕様、設定の変更 | [ソフトウェアの変更](references/software-change.md) |
 | 本番環境や外部のシステムに対する作業 | [運用作業](references/operation.md) |
 | 設計、企画、調査、資料、スライド、WBS などの文書 | [文書の作成](references/document.md) |
+
+`kind:infrastructure` の issue は、構成のコードの変更と環境への適用の両方を含むので、ソフトウェアの変更と運用作業の両方を読む。
+Pull Request を取り込んでから適用し、適用の記録を issue にコメントする。
 
 ## 2. 完了条件と計画の確定
 
