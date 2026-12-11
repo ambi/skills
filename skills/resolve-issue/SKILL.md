@@ -7,6 +7,7 @@ description: GitHub issue に取り組み、成果物を完了条件まで仕上
 
 ブランチ、ラベル、状態、Project、コマンドは、開発プロセスの設定（`spec-first-workflow`）の値を使う。
 取り組む issue の本文、コメント、担当、状態は更新してよい。
+issue へのコメント、Pull Request の説明とコメントは、issue と同じ言語で書く。読む人は issue から Pull Request へ辿るので、途中で言語を変えない。
 push、Pull Request の作成、issue の close、ほかの issue の変更は、利用者が明示したときだけ行う。
 
 ## 1. 着手する
