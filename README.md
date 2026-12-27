@@ -10,19 +10,17 @@
 | [`docs/development/`](docs/development/README.md) | 仕様、設計、実装、テストの判断に使う規則。上の二つが参照する | skills と一緒に写る |
 | [`docs/http-api.md`](docs/http-api.md) | HTTP API の設計規則の雛形 | HTTP API を公開するリポジトリだけに写す |
 | [`setup-repo`](skills/setup-repo/SKILL.md) | リポジトリへの導入と更新、開発ツールや CI の整備と監査 | ユーザー単位でリンクする |
-| [`japanese-tech-writing`](skills/japanese-tech-writing/SKILL.md) | 日本語の技術文書の執筆と推敲 | ユーザー単位でリンクする |
 
 写したファイルは、写した先のリポジトリが所有する。
 
 ## 導入
 
-`setup-repo` と `japanese-tech-writing` は、エージェントがユーザー単位で読む skills ディレクトリから、このリポジトリの clone にリンクする。`~/.agents/skills/` を使う例を示す。
+`setup-repo` は、エージェントがユーザー単位で読む skills ディレクトリから、このリポジトリの clone にリンクする。`~/.agents/skills/` を使う例を示す。
 
 ```sh
 git clone https://github.com/ambi/skills.git "$HOME/src/skills"
 mkdir -p "$HOME/.agents/skills"
 ln -s "$HOME/src/skills/skills/setup-repo" "$HOME/.agents/skills/setup-repo"
-ln -s "$HOME/src/skills/skills/japanese-tech-writing" "$HOME/.agents/skills/japanese-tech-writing"
 ```
 
 リポジトリへの導入は `setup-repo` に頼む。たとえば「`setup-repo` で `example-app` の Git リポジトリを用意して。作業は手元で管理する」と伝える。既存のリポジトリにも使える。
