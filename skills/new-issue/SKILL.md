@@ -6,7 +6,7 @@ description: 作業を issue として登録する。リモート issue の起�
 # 作業の登録
 
 一つの issue には、単独で受け入れられる成果をまとめる。作業の規模は[手順 3](#3-規模と分割を決める)で判断する。
-リモート issue の管理先、開発記録の言語、置き場所、ラベル、状態、Project、判断記録、issue の写しは、開発プロセスの設定（`docs/spec-first-workflow/references/process-settings.md`）の値を使う。
+リモート issue の管理先、開発記録の言語、置き場所、ラベル、状態、Project、判断記録、issue の写しは、開発プロセスの設定（`AGENTS.md` の同名の節と、デフォルトを定める `docs/development/settings.md`）の値を使う。
 
 ## 記録先を選ぶ
 
@@ -55,7 +55,7 @@ not planned で close する理由が長く効く判断（この製品は X を�
 
 ## 4. 書く
 
-[本文の形式](references/issue-body.md)で書く。利用者から見える振る舞いを変えるなら、`docs/spec-first-workflow/references/product-comparison.md` に従って比べ、設計に書く。状態は、着手できるかどうかを開発プロセスの設定に照らして決める。
+[本文の形式](references/issue-body.md)で書く。利用者から見える振る舞いを変えるなら、`docs/development/product-comparison.md` に従って比べ、設計に書く。状態は、着手できるかどうかを開発プロセスの設定に照らして決める。
 
 ローカルで管理する場合は[ローカルの書式](references/local-issue.md#ファイルの書式)で本文を書き、[番号付きのファイルに保存する](references/local-issue.md#登録と重複探し)。番号とパスを示す。リモート issue の本文は、管理先の書式に合わせる。
 

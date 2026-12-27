@@ -5,15 +5,21 @@ description: issue に取り組み、仕様や設計を更新し、成果物を�
 
 # issue に取り組む
 
-issue がある場合は以下の手順で進める。issue を作らずに直した変更で、コミット、直接取り込み、Pull Request の作成を頼まれたら、[変更の仕上げ](references/finish-change.md)から始める。仕様や設計文書の更新だけを頼まれた場合は、[実装前の仕様の確認](references/software-change.md#実装前の仕様の確認)や[変更に伴う文書の更新](references/software-change.md#変更に伴う文書の更新)の該当箇所を読む。
+頼まれたことに応じて始める箇所を選ぶ。
 
-ブランチ、ラベル、状態、Project、コマンド、開発記録の言語は、開発プロセスの設定（`docs/spec-first-workflow/references/process-settings.md`）の値を使う。
+| 依頼 | 始める箇所 |
+| --- | --- |
+| issue への取り組み | [着手する](#1-着手する) |
+| 済んだ変更のコミット、直接取り込み、Pull Request の作成 | [変更を仕上げる](#5-変更を仕上げる) |
+| 仕様や設計文書の更新だけ | [実装前の仕様の確認](references/software-change.md#実装前の仕様の確認)、[変更に伴う文書の更新](references/software-change.md#変更に伴う文書の更新)のうち当たる節 |
+
+ブランチ、ラベル、状態、Project、コマンド、開発記録の言語は、開発プロセスの設定（`AGENTS.md` の同名の節と、デフォルトを定める `docs/development/settings.md`）の値を使う。
 取り組む issue の本文、コメント、担当、状態は更新してよい。
 push、Pull Request の作成、issue の close、ほかの issue の変更は、利用者が明示したときだけ行う。
 
 ## 1. 着手する
 
-指定された issue は[番号と参照](../new-issue/references/local-issue.md#番号と参照)に従って開く。ローカル番号が分からなければ[タイトルや本文で探す](../new-issue/references/local-issue.md#登録と重複探し)。`writing` やメタデータが欠けたファイルを開いたら、先に[書きかけの記録](../new-issue/references/local-issue.md#書きかけの記録)を確認する。手元で管理中のローカル issue は[着手と記録](../new-issue/references/local-issue.md#着手と記録)に従い、本文、親子、依存、状態をファイルで扱う。いずれも成果物に応じて手順 2 以降へ進む。
+指定された issue は[番号と参照](../new-issue/references/local-issue.md#番号と参照)に従って開く。ローカル番号が分からなければ[タイトルや本文で探す](../new-issue/references/local-issue.md#登録と重複探し)。`writing` やメタデータが欠けたファイルを開いたら、先に[書きかけの記録](../new-issue/references/local-issue.md#書きかけの記録)を確認する。手元で管理中のローカル issue は、本文、親子、依存、状態を[ファイルで扱う](references/issue-records.md#ローカル-issue-の場合)。
 
 1. [リモート issue の管理先](../new-issue/references/remote-issue.md)またはローカルの手順に従い、本文、コメント、親子、依存を読む。
    - 親なら、依存の済んだ sub-issue を一つ選んで取り組む。親は、最後の sub-issue が終わったときに全体の完了条件を確かめて閉じる。
@@ -37,7 +43,7 @@ push、Pull Request の作成、issue の close、ほかの issue の変更は�
 完了チェックリストの項目を、成果物を見た人が判定できる形に直す。誰が何を確かめれば終わりかを書く。
 成果を変え得る問いをすべて解決し、先送りする選択は対象外へ移す。
 利用者に選んでもらうのは、判断の材料を調べた後にする。
-利用者から見える振る舞いを決めるのに既存製品との比較がない、または古いなら、`docs/spec-first-workflow/references/product-comparison.md` に従って調べる。
+利用者から見える振る舞いを決めるのに既存製品との比較がない、または古いなら、`docs/development/product-comparison.md` に従って調べる。
 決めたことを本文に書く。準備ができたことは、管理先の状態の運用に合わせて記録する。
 
 [規模と分割の基準](../new-issue/SKILL.md#3-規模と分割を決める)に従い、分割、独立した調査、既存 issue への吸収が必要なら、作り始める前に案を利用者に示す。
@@ -61,6 +67,21 @@ push、Pull Request の作成、issue の close、ほかの issue の変更は�
 
 1. [完了チェックリストの確認](references/issue-records.md#完了チェックリストの確認)に従い、仕上げ前に確認できる項目を確かめる。
 2. 長く効く結論が、仕様、設計文書、判断記録、手順書へ移っていることを確かめる。issue のコメントだけに結論を残さない。
-3. 成果物のコミット、直接取り込み、Pull Request の作成が頼まれた場合は、対象の変更、完了条件、済んだ検査を確認して[変更の仕上げ](references/finish-change.md)へ進む。すでに着手した issue で Git の操作だけ追加で頼まれた場合は、確認済みの条件と検査を引き継ぐ。
+3. 成果物のコミット、直接取り込み、Pull Request の作成が頼まれた場合は、対象の変更、完了条件、済んだ検査を確認して[変更を仕上げる](#5-変更を仕上げる)へ進む。すでに着手した issue で Git の操作だけ追加で頼まれた場合は、確認済みの条件と検査を引き継ぐ。
 4. [完了チェックリストの確認](references/issue-records.md#完了チェックリストの確認)に従って全項目を確かめ、[完了の記録](references/issue-records.md#完了の記録)に従って成果物と実行結果を issue に結ぶ。
 5. 報告には、成果物、完了条件ごとの確認結果、対象外、残した事項を示す。
+
+## 5. 変更を仕上げる
+
+issue を作らずに直した変更でも、頼まれた操作だけを次の順で行う。
+
+| 依頼 | 手順 |
+| --- | --- |
+| コミットだけ | [コミット](references/commit.md) |
+| コミットして基準ブランチへ直接取り込む | [コミット](references/commit.md) → [直接取り込み](references/merge-without-pr.md)。取り込んだ作業ブランチの片付けも含む |
+| コミットして Pull Request を出す | [コミット](references/commit.md) → [Pull Request の作成](references/open-pull-request.md) |
+
+1. 現在のブランチと作業ツリー、対象の変更、取り込み先を確かめる。取り込みでは、基準ブランチとの差分が依頼の範囲に収まることを確かめる。対象の変更やブランチを特定できなければ、利用者に確かめる。
+2. すでにコミット済みなら、その先の操作から始める。すでに通った検査があれば、検査名と対象のコミットを次の手順へ引き継ぐ。直接取り込みで複数のブランチが指定されていれば、一度にまとめて行う。
+3. 途中で止まったときは、完了した操作と残った操作を明らかにする。再開時は、現在のコミット、取り込み結果、既存の Pull Request を確かめる。
+4. 作ったコミット、取り込んだ先と消したブランチ、Pull Request の URL のうち、実行した操作の結果を示す。issue があれば[完了する](#4-完了する)の手順 4 へ戻る。
