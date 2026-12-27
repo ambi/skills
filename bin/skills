@@ -1,12 +1,13 @@
 #!/bin/sh
-# Copy skills from this repository into another repository, and show what
+# Copy skills and their documentation into another repository, and show what
 # changed upstream since they were copied. The target repository owns its
 # copies; .agents/upstream.tsv records where each copy came from.
 set -eu
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 record=.agents/upstream.tsv
-always=import-skills
+always=setup-repo
+development_docs='docs/spec-first-workflow docs/design-guidelines'
 
 usage() {
   cat <<'EOF'
@@ -14,9 +15,10 @@ usage:
   skills add (--all | <skill>...) [--to <repository>]
       Copy skills at this repository's HEAD into <repository>/.agents/skills
       and record them in <repository>/.agents/upstream.tsv.
-      import-skills is always copied with them.
+      setup-repo is always copied with them. new-issue and work-on-issue
+      also get docs/spec-first-workflow and docs/design-guidelines.
   skills diff [--to <repository>]
-      Show the upstream changes since each recorded commit, and the skills
+      Show the upstream changes since each recorded commit, and the items
       that exist upstream but were not copied.
 
 <repository> defaults to the current directory.
@@ -61,15 +63,36 @@ add() {
     names="$names $always"
   fi
 
-  # Check every skill before copying any, so a failure leaves nothing half done.
+  with_workflow=false
+  # Check all destinations before copying.
   for name in $names; do
     git -C "$root" cat-file -e "HEAD:skills/$name/SKILL.md" 2>/dev/null ||
       die "no such skill upstream: $name"
     if recorded_sources "$to" | grep -qx "skills/$name"; then
-      die "$name is already recorded in $record; use import-skills to take upstream changes"
+      die "$name is already recorded in $record; use setup-repo to take upstream changes"
     fi
     [ ! -e "$to/.agents/skills/$name" ] || die "$to/.agents/skills/$name already exists"
+    case $name in
+      new-issue|work-on-issue) with_workflow=true ;;
+    esac
   done
+  pending_docs=
+  if $with_workflow; then
+    recorded=$(recorded_sources "$to")
+    for doc in $development_docs; do
+      if printf '%s\n' "$recorded" | grep -qx "$doc"; then
+        continue
+      fi
+      if printf '%s\n' "$recorded" | grep -qx "skills/${doc#docs/}"; then
+        die "${doc#docs/} is recorded as a skill; use setup-repo to migrate it before adding dependent skills"
+      fi
+      git -C "$root" cat-file -e "HEAD:$doc/README.md" 2>/dev/null ||
+        die "no documentation upstream: $doc"
+      [ ! -e "$to/$doc" ] && [ ! -L "$to/$doc" ] ||
+        die "$to/$doc already exists; use setup-repo to reconcile it"
+      pending_docs="$pending_docs $doc"
+    done
+  fi
 
   commit=$(git -C "$root" rev-parse --short=12 HEAD)
   tmp=$(mktemp -d)
@@ -86,6 +109,13 @@ add() {
     cp -R "$tmp/skills/$name" "$to/.agents/skills/$name"
     printf 'skills/%s\t.agents/skills/%s\t%s\n' "$name" "$name" "$commit" >>"$to/$record"
     printf 'copied %s -> .agents/skills/%s\n' "$name" "$name"
+  done
+  for doc in $pending_docs; do
+    git -C "$root" archive HEAD "$doc" | tar -x -C "$tmp"
+    mkdir -p "$to/docs"
+    cp -R "$tmp/$doc" "$to/$doc"
+    printf '%s\t%s\t%s\n' "$doc" "$doc" "$commit" >>"$to/$record"
+    printf 'copied %s -> %s\n' "$doc" "$doc"
   done
   printf '\nNext: follow .agents/skills/%s in %s to fill in the repository values.\n' "$always" "$to"
 }
@@ -106,17 +136,26 @@ diff_upstream() {
     case $src in ''|'#'*) continue ;; esac
     git -C "$root" cat-file -e "$commit^{commit}" 2>/dev/null ||
       die "commit $commit for $src is not in $root; fetch it first"
-    if git -C "$root" diff --quiet "$commit" HEAD -- "$src"; then
+    set -- "$src"
+    case $src in
+      skills/spec-first-workflow|skills/design-guidelines) set -- "$src" "docs/${src#skills/}" ;;
+    esac
+    if git -C "$root" diff --quiet "$commit" HEAD -- "$@"; then
       printf '== %s (%s..%s): no changes\n' "$src" "$commit" "$head"
     else
       printf '== %s -> %s (%s..%s)\n' "$src" "$dest" "$commit" "$head"
-      git -C "$root" --no-pager diff "$commit" HEAD -- "$src"
+      git -C "$root" --no-pager diff "$commit" HEAD -- "$@"
     fi
   done <"$to/$record"
 
   recorded=$(recorded_sources "$to")
   for name in $(upstream_skills); do
     printf '%s\n' "$recorded" | grep -qx "skills/$name" || printf '== skills/%s: upstream, not copied\n' "$name"
+  done
+  for doc in $development_docs; do
+    if ! printf '%s\n' "$recorded" | grep -qx -e "$doc" -e "skills/${doc#docs/}"; then
+      printf '== %s: upstream, not copied\n' "$doc"
+    fi
   done
 }
 

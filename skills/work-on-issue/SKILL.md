@@ -1,24 +1,27 @@
 ---
 name: work-on-issue
-description: GitHub issue に取り組み、成果物を完了条件まで仕上げて issue へ結ぶ。コード、運用、文書のどれでも使う。issue 番号を示して着手、対応を頼まれたときに使う。
+description: issue に取り組み、仕様や設計を更新し、成果物を検証して完了まで進める。仕様や設計文書の編集だけを頼まれたときや、コミット、基準ブランチへの直接取り込み、Pull Request の作成にも使う。
 ---
 
 # issue に取り組む
 
-ブランチ、ラベル、状態、Project、コマンドは、開発プロセスの設定（`spec-first-workflow`）の値を使う。
+issue がある場合は以下の手順で進める。issue を作らずに直した変更で、コミット、直接取り込み、Pull Request の作成を頼まれたら、[変更の仕上げ](references/finish-change.md)から始める。仕様や設計文書の更新だけを頼まれた場合は、[実装前の仕様の確認](references/software-change.md#実装前の仕様の確認)や[変更に伴う文書の更新](references/software-change.md#変更に伴う文書の更新)の該当箇所を読む。
+
+ブランチ、ラベル、状態、Project、コマンド、開発記録の言語は、開発プロセスの設定（`docs/spec-first-workflow/references/process-settings.md`）の値を使う。
 取り組む issue の本文、コメント、担当、状態は更新してよい。
-issue へのコメント、Pull Request の説明とコメントは、issue と同じ言語で書く。読む人は issue から Pull Request へ辿るので、途中で言語を変えない。
 push、Pull Request の作成、issue の close、ほかの issue の変更は、利用者が明示したときだけ行う。
 
 ## 1. 着手する
 
-1. `gh issue view <番号> --comments` で、本文、コメント、親子、依存を読む。
+指定された issue は[番号と参照](../new-issue/references/local-issue.md#番号と参照)に従って開く。ローカル番号が分からなければ[タイトルや本文で探す](../new-issue/references/local-issue.md#登録と重複探し)。`writing` やメタデータが欠けたファイルを開いたら、先に[書きかけの記録](../new-issue/references/local-issue.md#書きかけの記録)を確認する。手元で管理中のローカル issue は[着手と記録](../new-issue/references/local-issue.md#着手と記録)に従い、本文、親子、依存、状態をファイルで扱う。いずれも成果物に応じて手順 2 以降へ進む。
+
+1. [リモート issue の管理先](../new-issue/references/remote-issue.md)またはローカルの手順に従い、本文、コメント、親子、依存を読む。
    - 親なら、依存の済んだ sub-issue を一つ選んで取り組む。親は、最後の sub-issue が終わったときに全体の完了条件を確かめて閉じる。
    - blocked by に open の issue があれば、着手せずに利用者に伝える。
    - 引き継ぎのコメントがあれば、その続きから始める。
    - ほかの人が担当していれば、利用者に確かめる。
-2. 動機の前提が今も成り立つか確かめる。崩れていればコメントし、解消済みなら close を提案して止める。
-3. `gh issue edit <番号> --add-assignee @me` で担当になる。Project を使う設定なら、Status を `In Progress` にする。
+2. 動機の前提が今も成り立つか確かめる。崩れていればコメントし、解消済みなら close を提案して止める。着手前に人の対応を待つ必要があれば、[止まったときの手順](references/issue-records.md#止まったとき)に従う。
+3. リモートの管理先の手順で担当と進行中の状態を設定する。ローカル issue ではファイルの状態を更新する。
 4. 成果物の進め方を読む。複数に当たれば、すべて読む。
 
 | 成果物 | 進め方 |
@@ -27,24 +30,24 @@ push、Pull Request の作成、issue の close、ほかの issue の変更は�
 | 本番環境や外部のシステムに対する作業 | [運用作業](references/operation.md) |
 | 設計、企画、調査、資料などの文書 | [文書の作成](references/document.md) |
 
-`kind:infrastructure` は両方を読み、Pull Request を取り込んでから適用し、適用の記録を issue にコメントする。
+`kind:infrastructure` はソフトウェアと運用の両方を読み、設定の変更を所定の基準ブランチに取り込んでから適用する。適用は運用作業の記録に従う。
 
 ## 2. 決める
 
-完了条件を、成果物を見た人が判定できる形に直す。「整理する」ではなく、誰が何を確かめれば終わりかを書く。
+完了チェックリストの項目を、成果物を見た人が判定できる形に直す。誰が何を確かめれば終わりかを書く。
 成果を変え得る問いをすべて解決し、先送りする選択は対象外へ移す。
 利用者に選んでもらうのは、判断の材料を調べた後にする。
-利用者から見える振る舞いを決めるのに既存製品との比較がない、または古いなら、`spec-first-workflow` の同種の製品の参照に従って調べる。
-決めたことを本文に書き、状態を `ready` にする。
+利用者から見える振る舞いを決めるのに既存製品との比較がない、または古いなら、`docs/spec-first-workflow/references/product-comparison.md` に従って調べる。
+決めたことを本文に書く。準備ができたことは、管理先の状態の運用に合わせて記録する。
 
-規模が `new-issue` の基準を外れたら、作り始める前に、切る、調査を切り出す、吸収する案を利用者に示す。
-作業中に一つの issue に収まらない結果が見つかったら、`new-issue` で issue にし、対象外に番号か下書きのパスを書く。
+[規模と分割の基準](../new-issue/SKILL.md#3-規模と分割を決める)に従い、分割、独立した調査、既存 issue への吸収が必要なら、作り始める前に案を利用者に示す。
+作業中に別の成果が見つかった場合も同じ基準で判断する。別の issue にする場合は `new-issue` で登録し、対象外にローカル番号かリモート issue URL を書く。
 
 ## 3. 作る
 
 選んだ進め方で作る。
 完了条件を変える必要が出たら、手順 2 へ戻る。
-完了条件のチェック、停止、中断は、[issue への記録](references/issue-records.md)に従って書く。作業中の判断は issue に書き続けず、完了時に Pull Request の説明へまとめる。
+チェックリストの更新、停止、中断、完了時の記録は、[issue への記録](references/issue-records.md)に従う。
 
 次の判断は、選択肢と推奨を添えて利用者に戻す。
 
@@ -56,7 +59,8 @@ push、Pull Request の作成、issue の close、ほかの issue の変更は�
 
 ## 4. 完了する
 
-1. 完了条件を一つずつ成果物で確かめ、途中で付けたチェックも確かめ直す。満たせない項目があれば、完了とせずに理由を伝える。
+1. [完了チェックリストの確認](references/issue-records.md#完了チェックリストの確認)に従い、仕上げ前に確認できる項目を確かめる。
 2. 長く効く結論が、仕様、設計文書、判断記録、手順書へ移っていることを確かめる。issue のコメントだけに結論を残さない。
-3. Pull Request なら、説明に `Resolves #<番号>` を書く。それ以外は、成果物へのリンクと要約を issue にコメントする。
-4. 報告には、成果物、完了条件ごとの確認結果、対象外、残した事項を示す。
+3. 成果物のコミット、直接取り込み、Pull Request の作成が頼まれた場合は、対象の変更、完了条件、済んだ検査を確認して[変更の仕上げ](references/finish-change.md)へ進む。すでに着手した issue で Git の操作だけ追加で頼まれた場合は、確認済みの条件と検査を引き継ぐ。
+4. [完了チェックリストの確認](references/issue-records.md#完了チェックリストの確認)に従って全項目を確かめ、[完了の記録](references/issue-records.md#完了の記録)に従って成果物と実行結果を issue に結ぶ。
+5. 報告には、成果物、完了条件ごとの確認結果、対象外、残した事項を示す。

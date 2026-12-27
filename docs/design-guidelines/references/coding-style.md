@@ -14,7 +14,7 @@
 ## 文書の範囲
 
 この文書は、命名、コメントの内容、関数内の構成、局所的な抽象化、テストコードの読みやすさ、依存関係を追加する判断を扱う。
-モジュールやサービスの境界は[モジュールの設計](module-design.md)、テスト水準とテストダブルは `spec-first-workflow` のテスト方針、外部 API の契約は利用するリポジトリの設計文書に従う。
+モジュールやサービスの境界は[モジュールの設計](module-design.md)、テスト水準とテストダブルは [テスト方針](../../spec-first-workflow/references/testing.md)、外部 API の契約は利用するリポジトリの設計文書に従う。
 
 公開された言語別スタイルガイドを、その言語の慣用を知るための出発点とする。
 整形や構文上の慣用がプロジェクトの整形ツールまたは静的解析ツールと異なる場合は、機械検査の設定を優先する。
@@ -204,8 +204,6 @@
 | --- | --- | --- |
 | Kent Beck, [*Tidy First?*](https://www.oreilly.com/library/view/tidy-first/9781098151232/) | ガード節、読む順序、凝集性、説明変数、整頓の分離、結合 | 構造変更と振る舞いの変更をコミット単位で分ける考えを採る |
 | Martin Fowler, [*Refactoring*](https://martinfowler.com/books/refactoring.html) | 振る舞いを保つ小さな変換、code smell、重複、関数抽出 | smell は調査の入口として使い、行数や重複の外形だけで問題と断定しない |
-| Dustin Boswell, Trevor Foucher, [*The Art of Readable Code*](https://www.oreilly.com/library/view/the-art-of/9781449318482/) | 名前、コメント、制御構造、式、テストしやすいコード | 読者が理解するまでの負担を、命名と局所性の判断に使う |
-| Steve McConnell, [*Code Complete, Second Edition*](https://www.microsoftpressstore.com/store/code-complete-9780735619678) | ルーチン、変数名、制御構造、コメント、レイアウト、テスト | 変更理由と診断可能性へ結び付く項目を採る |
 | Robert C. Martin, [*Clean Code*](https://www.pearson.com/en-us/subject-catalog/p/clean-code-a-handbook-of-agile-software-craftsmanship-2nd-edition/P200000013239) | 意図を示す名前、関数、コメント、重複、テスト | 意図の明示を採る。短い関数自体を目標にする考えと、コメントを失敗の兆候だけとして扱う考えは採らない |
 | John Ousterhout, [*A Philosophy of Software Design*](https://www.web.stanford.edu/~ouster/cgi-bin/aposd.php) | 深いモジュール、情報隠蔽、汎用性、コメント、複雑さ | 呼び出し側の負担と隠す判断を関数分割の基準にし、設計理由をコメントへ残す |
 | Michael Feathers, [*Working Effectively with Legacy Code*](https://www.pearson.com/en-us/subject-catalog/p/working-effectively-with-legacy-code/P200000008984) | フィードバック、検出と分離、Seam、依存の切断、テストコード | 新しいコードで非決定要因を境界へ出す判断を採る |
