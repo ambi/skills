@@ -1,7 +1,7 @@
 # ソフトウェアの変更
 
 リポジトリのコード、仕様、設定を変える issue の進め方である。
-段階ごとの証拠は `docs/spec-first-workflow/README.md` の「証拠の要件」に従う。
+段階ごとの証拠は `docs/development/workflow.md` の「証拠の要件」に従う。
 `new-issue` で起票するまでもない小さな直しは、issue なしで同じ手順を行う。ブランチ名の番号の部分は省く。
 
 ## 準備
@@ -17,9 +17,9 @@
 2. issue、触れる仕様、設計文書、最小のコードとテストを読む。
    読んだ内容から必要になった参照だけを追加で読む。
 3. issue の設計節に次を書く。
-   - 製品の振る舞いを決める判断には、`docs/spec-first-workflow/references/product-comparison.md` に従った比較。
+   - 製品の振る舞いを決める判断には、`docs/development/product-comparison.md` に従った比較。
    - 中核ロジックを変えるなら、主要な型と操作のシグネチャ、作用（時刻、乱数、永続化、通知）の境界。
-   - 境界を変えるなら、`docs/design-guidelines/references/module-design.md` の「境界を選ぶ判断手順」に従った候補の比較。
+   - 境界を変えるなら、`docs/development/module-design.md` の「境界を選ぶ判断手順」に従った候補の比較。
    - 機能と不具合修正では、主要ユースケースの観測結果、故障、境界、準備。
    - リスクが high 以上なら、セキュリティ、互換性、移行、ロールバックの前提。
 
@@ -32,25 +32,21 @@
 ## 実装と局所検証
 
 1. 仕様を変えるなら、先に[実装前の仕様の確認](#実装前の仕様の確認)を行う。
-   最初のコードまたはテストの編集の前に、`docs/design-guidelines/README.md` から触れる判断の節を読む。
-   既存のコードを変えるなら、`docs/spec-first-workflow/references/existing-code.md`に従い、必要なら特性化テストを先に別のコミットで足す。
+   最初のコードまたはテストの編集の前に、`docs/development/README.md` から触れる判断の節を読む。
+   既存のコードを変えるなら、`docs/development/existing-code.md` に従い、必要なら特性化テストを先に別のコミットで足す。
 2. 一つの振る舞いずつ、選んだ境界で RED を観測し、最小の変更で GREEN にし、GREEN を保ってリファクタリングする。
    次の振る舞いを今の形に妨げられずに足せる状態になったら、リファクタリングを止める。
    各段階で局所検査を実行する。
-3. 仕様にない分岐、エラー、イベント、作用を書くことになったら、`docs/spec-first-workflow/references/unspecified-behavior.md` の分類で判断し、Pull Request の説明に書く。
+3. 仕様にない分岐、エラー、イベント、作用を書くことになったら、`docs/development/unspecified-behavior.md` の分類で判断し、Pull Request の説明に書く。
    利用者が観測する結果を変える分類は、続ける前に利用者に確かめる。
 4. 構造変更と振る舞いの変更は別のコミットにする。
 5. 実装後に[変更に伴う文書の更新](#変更に伴う文書の更新)を行う。
 6. 差分をレビューし、影響範囲に必要な検査を選んで実行する。
    影響が不明なら範囲を広げる。
-   集約検査は、`docs/spec-first-workflow/README.md` の「集約検査の時点」に従って通す。
+   集約検査は、`docs/development/workflow.md` の「集約検査の時点」に従って通す。
 
 ## 変更に伴う文書の更新
 
 実装や運用の変更で古くなった説明があれば、設計文書や手順書の該当箇所を直す。たとえば、モジュールの責務を移したなら、変更後の責務と依存先を設計文書に反映する。
 
 脅威モデルや判断記録を運用しているプロジェクトでは、関係する記録も更新する。使う検査は[実装と局所検証](#実装と局所検証)の手順 6 で選ぶ。
-
-## Pull Request の形式
-
-[Pull Request の説明](change-summary.md#pull-request-の説明)を使う。作成を頼まれた場合は[変更の仕上げ](finish-change.md)へ進む。
