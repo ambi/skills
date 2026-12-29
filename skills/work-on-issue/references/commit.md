@@ -58,3 +58,5 @@ rebase で取り込む場合は、個々のコミットが履歴に残る。
 | 解決する GitHub issue | `Resolves #<番号>`。別リポジトリなら `Resolves <issue の URL>` |
 | ほかの管理先の issue | 使っている連携に合った参照。連携がなければ issue の URL |
 | ローカル issue | 起票済みなら、リモート issue の識別子か URL。手元だけの記録なら、履歴から記録を参照できる場合に番号を添える |
+
+`land` の取り込みコミットでは `Refs #<番号>` または issue の URL を使う。issue は push と完了条件を確認してから[完了の記録](issue-records.md#完了の記録)に従って閉じる。

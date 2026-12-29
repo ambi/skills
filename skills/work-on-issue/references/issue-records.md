@@ -53,6 +53,8 @@ issue は、担当、進み具合、詰まっている箇所を、チームの�
 リモート issue を解決する Pull Request または直接取り込むコミットには、[issue の参照](commit.md#issue-の参照)を書く。
 運用と文書で別に記録を作る場合は、完了の記録から参照する。
 
+`land` では、基準ブランチへの push を確認し、対象のリモート issue の完了チェックリストをすべて満たしたら、取り込み結果を記録して issue を完了として閉じる。GitHub では `gh issue close <番号またはURL> --reason completed` を使う。issue がすでに閉じていれば結果を確かめる。閉じる操作だけ失敗した場合は取り込み結果を保ち、再開時は issue の状態を確かめて残った操作だけ行う。
+
 ## ローカル issue の場合
 
 手元で管理中の issue では、状態、チェックリスト、記録をすべてファイルに書く。書式と `status` の意味は[ファイルの書式](../../new-issue/references/local-issue.md#ファイルの書式)に従う。各時点の `status` の更新とファイルの移動には[状態を変える](../../new-issue/references/local-issue.md#状態を変える)手順を使う。

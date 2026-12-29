@@ -16,6 +16,7 @@ description: issue に取り組み、仕様や設計を更新し、成果物を�
 ブランチ、ラベル、状態、Project、コマンド、開発記録の言語は、開発プロセスの設定（`AGENTS.md` の同名の節と、デフォルトを定める `docs/development/settings.md`）の値を使う。
 取り組む issue の本文、コメント、担当、状態は更新してよい。
 push、Pull Request の作成、issue の close、ほかの issue の変更は、利用者が明示したときだけ行う。
+`land` の指定には、対象のリモート issue を[完了の記録](references/issue-records.md#完了の記録)に従って閉じる依頼が含まれる。
 
 ## 1. 着手する
 
@@ -24,7 +25,7 @@ push、Pull Request の作成、issue の close、ほかの issue の変更は�
 指定された issue は[番号と参照](../new-issue/references/local-issue.md#番号と参照)に従って開く。ローカル番号が分からなければ[タイトルや本文で探す](../new-issue/references/local-issue.md#登録と重複探し)。`writing` やメタデータが欠けたファイルを開いたら、先に[書きかけの記録](../new-issue/references/local-issue.md#書きかけの記録)を確認する。起票用の下書きを開いた場合は、登録済みのリモート URL を使うか、起票前なら[手元で進めるための切り替え](../new-issue/references/local-issue.md#状態を変える)を利用者に確かめる。手元で管理中のローカル issue は、本文、親子、依存、状態を[ファイルで扱う](references/issue-records.md#ローカル-issue-の場合)。
 
 1. [リモート issue の管理先](../new-issue/references/remote-issue.md)またはローカルの手順に従い、本文、コメント、親子、依存を読む。
-   - 親なら、依存の済んだ sub-issue を一つ選んで取り組む。親は、最後の sub-issue が終わったときに全体の完了条件を確かめて閉じる。
+   - 親なら、依存の済んだ sub-issue を一つ選んで取り組む。最後の sub-issue が終わったときは親の完了条件も確かめ、親を閉じる場合は親を対象として指定されていることを確かめる。
    - blocked by に open の issue があれば、着手せずに利用者に伝える。
    - 引き継ぎのコメントがあれば、その続きから始める。
    - ほかの人が担当していれば、利用者に確かめる。
@@ -82,7 +83,7 @@ issue を作らずに直した変更でも、頼まれた操作だけを次の�
 | `work-on-issue commit` | [コミット](references/commit.md) |
 | `work-on-issue merge` | コミット済みの作業を[直接取り込み](references/merge-without-pr.md)。検査後に作業ブランチを片付ける |
 | `work-on-issue push <ブランチ>` | 指定された[ブランチを push](references/merge-without-pr.md#ブランチを-push-する)する |
-| `work-on-issue land` | 必要なら[コミット](references/commit.md)し、[直接取り込み](references/merge-without-pr.md)の手順で検査、基準ブランチの push、ローカルの作業ブランチの片付けまで行う |
+| `work-on-issue land` | 必要なら[コミット](references/commit.md)し、[直接取り込み](references/merge-without-pr.md)の手順で検査、基準ブランチの push、ローカルの作業ブランチの片付けを行う。対象の issue があれば[完了を記録する](references/issue-records.md#完了の記録) |
 | コミットして基準ブランチへ直接取り込む | [コミット](references/commit.md) → [直接取り込み](references/merge-without-pr.md)。取り込んだ作業ブランチの片付けも含む |
 | コミットして Pull Request を出す | [コミット](references/commit.md) → [Pull Request の作成](references/open-pull-request.md) |
 
