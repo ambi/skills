@@ -49,7 +49,7 @@ gh api -X PATCH repos/<所有者>/<リポジトリ> -F allow_merge_commit=true \
 issue は、プロジェクトが使う外部サービス（リモート issue）か、手元の Markdown ファイル（ローカル issue）で管理する。
 ソフトウェアの変更に限らず、運用、設計、企画、資料、WBS も扱う。
 
-ローカル issue は `issues/open/issue-42-add-ci-checks.md` のようなファイルになり、「`work-on-issue` で `issue-42` に着手して」と頼める。完了や取りやめで `closed/` に移った後も同じ番号で参照できる。
+ローカル issue は `issues/open/issue-42-add-ci-checks.md` のような名前で、[issue の本文の形式](skills/new-issue/references/issue-body.md)に沿って書く。「`work-on-issue` で `issue-42` に着手して」と頼める。完了や取りやめで `closed/` に移った後も同じ番号で参照できる。
 
 「次に着手できる issue を見せて」と頼むと、エージェントが `new-issue` に含まれるスクリプトで調べる。自分で実行する場合も、skills を写したリポジトリなら追加の導入は要らない。
 

@@ -26,7 +26,6 @@ case $command in
   show)
     [ $# -eq 2 ] || usage
     number=${2#issue-}
-    number=${number#L-}
     case $number in '' | *[!0-9]*) usage ;; esac
     ;;
   *) usage ;;
@@ -41,7 +40,7 @@ fi
 set --
 for file in "$dir"/open/*.md "$dir"/closed/*.md "$dir"/drafts/*.md; do
   case ${file##*/} in
-    issue-[0-9]*.md | L-[0-9]*.md) [ -f "$file" ] && set -- "$@" "$file" ;;
+    issue-[0-9]*.md) [ -f "$file" ] && set -- "$@" "$file" ;;
   esac
 done
 # 記録がなくても awk が標準入力を待たないようにする
@@ -50,8 +49,8 @@ set -- "$@" /dev/null
 LC_ALL=C awk -v command="$command" -v target="$number" -v root="$dir" '
 function trim(s) { sub(/^[ \t]+/, "", s); sub(/[ \t\r]+$/, "", s); return s }
 function ref_number(ref) {
-  if (ref !~ /^(issue|L)-[0-9]+$/) return ""
-  sub(/^(issue|L)-/, "", ref)
+  if (ref !~ /^issue-[0-9]+$/) return ""
+  sub(/^issue-/, "", ref)
   return ref + 0
 }
 function add_refs(i, value,    parts, n, k, item) {
@@ -84,7 +83,7 @@ BEGIN {
     index_of[file] = i
     path[i] = substr(file, length(root) + 2)
     place[i] = path[i]; sub(/\/.*/, "", place[i])
-    name = path[i]; sub(/.*\//, "", name); sub(/^(issue|L)-/, "", name)
+    name = path[i]; sub(/.*\//, "", name); sub(/^issue-/, "", name)
     match(name, /^[0-9]+/)
     num[i] = substr(name, 1, RLENGTH) + 0
     priority[i] = 4
@@ -110,7 +109,7 @@ front == 1 {
   if (key == "title") title[i] = value
   else if (key == "status") status[i] = value
   else if (key == "parent") parent[i] = value
-  else if (key == "issue-url" || key == "github") url[i] = value
+  else if (key == "issue-url") url[i] = value
   else if (key == "blocked-by") { list_key = key; add_refs(i, value) }
   else if (key == "labels") {
     if (match(value, /priority:p[1-3]/)) priority[i] = substr(value, RSTART + 10, 1) + 0
@@ -129,7 +128,7 @@ front == 1 {
   }
   if (fence != "") next
   if (line ~ /^## /) { section = trim(substr(line, 4)); heading[i, section] = 1; next }
-  if (line ~ /^- \[ \]/ && (section == "完了チェックリスト" || section == "完了条件")) unchecked[i] = 1
+  if (line ~ /^- \[ \]/ && section == "完了チェックリスト") unchecked[i] = 1
 }
 
 function do_ready(    p, n, i, k, ref, m, d, waiting, reason, found, pending) {
@@ -205,7 +204,7 @@ function do_check(    i, k, m, n, s, p) {
       m = ref_number(blocked[i, k])
       if (m != "" && !(m in first)) report(i, "blocked-by の " blocked[i, k] " がない")
     }
-    # 見出しは、これから使う記録だけを調べる。閉じた記録は書き換えない。
+    # open/ の記録と起票前の下書きの見出しを検査する。
     if (s == "writing" || !(p == "open" || (p == "drafts" && url[i] == ""))) continue
     require(i, "概要 背景 完了チェックリスト 対象外 設計 未決定事項")
     if (kind[i] == "bugfix" || kind[i] == "feature") require(i, "現状 期待する状態")

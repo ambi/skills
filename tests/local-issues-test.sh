@@ -49,7 +49,7 @@ x
 なし'
 
 dir=$tmp/ready
-issue closed/issue-1-done.md 'status: done\n' '## 完了条件
+issue closed/issue-1-done.md 'status: done\n' '## 完了チェックリスト
 - [x] x'
 issue closed/issue-2-cancelled.md 'status: cancelled\n'
 issue open/issue-3-low.md 'labels: [kind:tooling, priority:p3]\nstatus: ready\n'
@@ -87,10 +87,10 @@ issue open/issue-1-ok.md 'labels: [kind:docs]\nstatus: ready\n' "$full
 
 ## 読み手
 x"
-issue closed/issue-2-old.md 'status: done\n' '## 動機
+issue closed/issue-2-done.md 'status: done\n' '## 背景
 x
 
-## 完了条件
+## 完了チェックリスト
 - [x] x'
 issue open/issue-3-writing.md 'status: writing\n' ''
 run check
@@ -112,7 +112,7 @@ issue closed/issue-5-dup.md 'status: cancelled\n'
 issue drafts/issue-6-draft.md 'publish-to: u\n' '## 概要
 x'
 : >"$dir/open/issue-7-empty.md"
-issue drafts/issue-8-published.md 'publish-to: u\nissue-url: u/issues/1\n' '## 動機
+issue drafts/issue-8-published.md 'publish-to: u\nissue-url: u/issues/1\n' '## 概要
 x'
 run check
 exits '問題のある check' 1
