@@ -1,5 +1,2 @@
-# 以前の起票前の下書き
-/.issues/drafts/
-
-# 番号付きのローカル issue とリモート issue への引き継ぎ先
-/.issues/local/
+# リモート issue の起票用の下書き
+/issues/drafts/
