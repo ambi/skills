@@ -10,6 +10,7 @@ description: issue に取り組み、仕様や設計を更新し、成果物を�
 | 依頼 | 始める箇所 |
 | --- | --- |
 | issue への取り組み | [着手する](#1-着手する) |
+| 次に着手できる issue、親子や依存の確認 | ローカル issue は[一覧と検査](../new-issue/references/local-issue.md#一覧と検査)、リモート issue は管理先の検索と画面 |
 | 済んだ変更のコミット、直接取り込み、push、Pull Request の作成 | [変更を仕上げる](#5-変更を仕上げる) |
 | 仕様や設計文書の更新だけ | [実装前の仕様の確認](references/software-change.md#実装前の仕様の確認)、[変更に伴う文書の更新](references/software-change.md#変更に伴う文書の更新)のうち当たる節 |
 
@@ -22,14 +23,14 @@ push、Pull Request の作成、issue の close、ほかの issue の変更は�
 
 番号を省いたときは、直前のやり取りで対象が一件に定まっていれば、その issue に着手する。対象が曖昧なら番号か URL を確かめる。
 
-指定された issue は[番号と参照](../new-issue/references/local-issue.md#番号と参照)に従って開く。ローカル番号が分からなければ[タイトルや本文で探す](../new-issue/references/local-issue.md#登録と重複探し)。`writing` やメタデータが欠けたファイルを開いたら、先に[書きかけの記録](../new-issue/references/local-issue.md#書きかけの記録)を確認する。起票用の下書きを開いた場合は、登録済みのリモート URL を使うか、起票前なら[手元で進めるための切り替え](../new-issue/references/local-issue.md#状態を変える)を利用者に確かめる。手元で管理中のローカル issue は、本文、親子、依存、状態を[ファイルで扱う](references/issue-records.md#ローカル-issue-の場合)。
+指定された issue は[番号と参照](../new-issue/references/local-issue.md#番号と参照)に従って開く。ローカル番号が分からなければ[タイトルや本文で探す](../new-issue/references/local-issue.md#登録と重複探し)。`writing` やメタデータが欠けたファイルを開いたら、先に[書きかけの記録](../new-issue/references/local-issue.md#書きかけの記録)を確認する。起票用の下書きを開いた場合は、`issue-url` があればそのリモート issue を使って[起票の後始末](../new-issue/references/local-issue.md#起票と引き継ぎ)を済ませ、起票前なら[手元で進めるための切り替え](../new-issue/references/local-issue.md#状態を変える)を利用者に確かめる。手元で管理中のローカル issue は、本文、親子、依存、状態を[ファイルで扱う](references/issue-records.md#ローカル-issue-の場合)。
 
 1. [リモート issue の管理先](../new-issue/references/remote-issue.md)またはローカルの手順に従い、本文、コメント、親子、依存を読む。
    - 親なら、依存の済んだ sub-issue を一つ選んで取り組む。最後の sub-issue が終わったときは親の完了条件も確かめ、親を閉じる場合は親を対象として指定されていることを確かめる。
    - blocked by に open の issue があれば、着手せずに利用者に伝える。
    - 引き継ぎのコメントがあれば、その続きから始める。
    - ほかの人が担当していれば、利用者に確かめる。
-2. 動機の前提が今も成り立つか確かめる。崩れていればコメントし、解消済みなら close を提案して止める。着手前に人の対応を待つ必要があれば、[止まったときの手順](references/issue-records.md#止まったとき)に従う。
+2. 背景の前提が今も成り立つか確かめる。崩れていればコメントし、解消済みなら close を提案して止める。着手前に人の対応を待つ必要があれば、[止まったときの手順](references/issue-records.md#止まったとき)に従う。
 3. リモートの管理先の手順で担当と進行中の状態を設定する。ローカル issue では[ローカル issue の場合](references/issue-records.md#ローカル-issue-の場合)の着手時の扱いに従う。
 4. 成果物の進め方を読む。複数に当たれば、すべて読む。
 
