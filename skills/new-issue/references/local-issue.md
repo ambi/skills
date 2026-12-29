@@ -62,7 +62,7 @@ sh <new-issue のディレクトリ>/scripts/local-issues.sh check     # 形式�
 
 ## Git での扱い
 
-[開発プロセスの設定](../../../docs/development/settings.md)の「ローカル issue の Git 管理」に従う。Git を後から初期化する場合は、初めてステージする前に確かめる。
+開発プロセスの設定（`docs/development/settings.md`）の「ローカル issue の Git 管理」に従う。Git を後から初期化する場合は、初めてステージする前に確かめる。
 
 | 設定 | 扱い |
 | --- | --- |
