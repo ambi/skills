@@ -75,4 +75,4 @@ issue と Pull Request は作業の履歴であり、現在の仕様と設計の
 
 ## 変更の取り込み
 
-`work-on-issue land` で、必要なコミットから、基準ブランチへの直接取り込み、検査、基準ブランチの push、ローカルの作業ブランチの片付けまで進める。対象のリモート issue は、完了条件がそろっていれば完了として閉じる。個別に行う場合は `work-on-issue commit`、`work-on-issue merge`、`work-on-issue push main` を使える。[変更を仕上げる手順](skills/work-on-issue/SKILL.md#5-変更を仕上げる)
+`work-on-issue land` で、必要なコミットから、基準ブランチへの直接取り込み、検査、基準ブランチの push、作業ブランチの片付けまで進める。対象のリモート issue は、完了条件がそろっていれば完了として閉じる。個別に行う場合は `work-on-issue commit`、`work-on-issue merge`、`work-on-issue push main` を使える。[変更を仕上げる手順](skills/work-on-issue/SKILL.md#5-変更を仕上げる)
