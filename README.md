@@ -51,11 +51,19 @@ issue は、プロジェクトが使う外部サービス（リモート issue�
 
 ローカル issue は `issues/open/issue-42-add-ci-checks.md` のようなファイルになり、「`work-on-issue` で `issue-42` に着手して」と頼める。完了や取りやめで `closed/` に移った後も同じ番号で参照できる。
 
-`new-issue <作業>` の管理先は、今回の指定、`AGENTS.md` の設定、ローカルの順で決まる。リモートが管理先なら、起票前に `issues/drafts/` に確認用の Markdown を作る。エディターで確認・編集し、`new-issue publish issue-43` で起票する。下書きは Git から除外し、起票後は発行された issue の URL を残す。[記録先の選び方](skills/new-issue/SKILL.md#記録先を選ぶ)
+「次に着手できる issue を見せて」と頼むと、エージェントが `new-issue` に含まれるスクリプトで調べる。自分で実行する場合も、skills を写したリポジトリなら追加の導入は要らない。
+
+```sh
+sh .agents/skills/new-issue/scripts/local-issues.sh ready
+```
+
+このスクリプトの `show <番号>` は親子と依存を、`check` は形式の問題を表示する。このリポジトリでは `sh tests/local-issues-test.sh` でスクリプトを検査する。
+
+`new-issue <作業>` の管理先は、今回の指定、`AGENTS.md` の設定、ローカルの順で決まる。リモートが管理先なら、起票前に `issues/drafts/` に確認用の Markdown を作る。エディターで確認・編集し、`new-issue publish issue-43` で起票する。下書きは Git から除外し、起票したら下書きを削除する。[記録先の選び方](skills/new-issue/SKILL.md#記録先を選ぶ)
 
 | 内容 | 置き場所 |
 | --- | --- |
-| 動機、対象範囲、対象外、完了チェックリスト、起票時の簡単な設計と着手時の具体化 | issue |
+| 概要、背景、完了チェックリスト、対象外、起票時の簡単な設計と着手時の具体化 | issue |
 | 分割した成果の親子関係と、先に終える必要がある issue | 採用している issue 管理先の親子関係と依存関係 |
 | 進捗 | issue の状態欄で全体の状態を示し、完了チェックリストで確認済みの項目を示す |
 | レビューに必要な変更の要約、仕様影響、検証 | Pull Request の説明 |
