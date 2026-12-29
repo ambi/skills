@@ -19,5 +19,4 @@ skill を変えるときは、変える skill と、それを名前やリンク�
 | 仕様の置き場所、規範 ID、インターフェース定義 | なし。このリポジトリは文書だけを持つ |
 | リモート issue の管理先 | GitHub Issues（https://github.com/ambi/skills/issues） |
 | 開発記録の言語 | 日本語 |
-| ローカル issue の Git 管理 | 追跡しない |
 | 設計文書 | `README.md`（skill の一覧、記録の置き場所） |

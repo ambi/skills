@@ -49,8 +49,9 @@ gh api -X PATCH repos/<所有者>/<リポジトリ> -F allow_merge_commit=true \
 issue は、プロジェクトが使う外部サービス（リモート issue）か、手元の Markdown ファイル（ローカル issue）で管理する。
 ソフトウェアの変更に限らず、運用、設計、企画、資料、WBS も扱う。
 
-ローカル issue は `.issues/local/L-42.md` のようなファイルになり、「`work-on-issue` で `L-42` に着手して」と番号で頼める。
-「`L-42` をリモートに起票して」と頼めば外部の管理先へ移り、以後も `L-42` から同じ作業を参照できる。
+ローカル issue は `issues/open/issue-42-add-ci-checks.md` のようなファイルになり、「`work-on-issue` で `issue-42` に着手して」と頼める。完了や取りやめで `closed/` に移った後も同じ番号で参照できる。
+
+`new-issue <作業>` の管理先は、今回の指定、`AGENTS.md` の設定、ローカルの順で決まる。リモートが管理先なら、起票前に `issues/drafts/` に確認用の Markdown を作る。エディターで確認・編集し、`new-issue publish issue-43` で起票する。下書きは Git から除外し、起票後は発行された issue の URL を残す。[記録先の選び方](skills/new-issue/SKILL.md#記録先を選ぶ)
 
 | 内容 | 置き場所 |
 | --- | --- |
@@ -63,3 +64,7 @@ issue は、プロジェクトが使う外部サービス（リモート issue�
 | 完了後も有効な結論（仕様、設計、判断） | リポジトリの現在状態の文書 |
 
 issue と Pull Request は作業の履歴であり、現在の仕様と設計の一次情報源にはしない。
+
+## 変更の取り込み
+
+`work-on-issue land` で、必要なコミットから、基準ブランチへの直接取り込み、検査、基準ブランチの push、ローカルの作業ブランチの片付けまで進める。個別に行う場合は `work-on-issue commit`、`work-on-issue merge`、`work-on-issue push main` を使える。[変更を仕上げる手順](skills/work-on-issue/SKILL.md#5-変更を仕上げる)
