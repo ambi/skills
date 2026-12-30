@@ -59,6 +59,9 @@ issue open/issue-6-remote.md 'status: ready\nblocked-by: [https://github.com/exa
 issue open/issue-7-cancelled-dep.md 'status: ready\nblocked-by: [issue-2]\n'
 issue open/issue-8-draft.md 'status: draft\n'
 issue open/issue-9-none.md 'status: ready\nparent: issue-3\n'
+issue closed/issue-10-moved.md 'status: done\nissue-url: https://github.com/example/p/issues/43\n'
+issue open/issue-11-moved-ready.md 'status: ready\nissue-url: https://github.com/example/p/issues/44\n'
+issue open/issue-12-moved-dep.md 'status: ready\nblocked-by: [issue-10]\n'
 
 run ready
 exits ready 0
@@ -66,10 +69,11 @@ has ready 'issue-4'
 has ready 'issue-3'
 lacks ready 'issue-5'
 lacks ready 'issue-8'
+lacks ready 'issue-11'
 order=$(printf '%s\n' "$out" | sed '/要確認/,$d' | grep -o '^issue-[0-9]*' | tr '\n' ' ')
 [ "$order" = 'issue-4 issue-3 issue-9 ' ] || fail "ready の順序: $order"
 check_part=$(printf '%s\n' "$out" | sed -n '/要確認/,$p' | grep -o '^issue-[0-9]*' | tr '\n' ' ')
-[ "$check_part" = 'issue-6 issue-7 ' ] || fail "要確認: $check_part"
+[ "$check_part" = 'issue-6 issue-7 issue-12 ' ] || fail "要確認: $check_part"
 
 run show 3
 exits show 0
