@@ -69,6 +69,7 @@ function label_of(n,    i) {
 }
 function state_of(i) {
   if (place[i] == "drafts") return url[i] != "" ? "起票済み" : "下書き"
+  if (url[i] != "") return url[i]
   return status[i] != "" ? status[i] : "状態なし"
 }
 function ref_label(ref,    n) { n = ref_number(ref); return n == "" ? ref : label_of(n) }
@@ -135,7 +136,7 @@ function do_ready(    p, n, i, k, ref, m, d, waiting, reason, found, pending) {
   for (p = 1; p <= 4; p++) for (n = 0; n <= max; n++) {
     if (!(n in first)) continue
     i = first[n]
-    if (priority[i] != p || place[i] != "open" || status[i] != "ready") continue
+    if (priority[i] != p || place[i] != "open" || status[i] != "ready" || url[i] != "") continue
     waiting = 0; reason = ""
     for (k = 1; k <= blocked_count[i]; k++) {
       ref = blocked[i, k]
@@ -144,9 +145,9 @@ function do_ready(    p, n, i, k, ref, m, d, waiting, reason, found, pending) {
       else if (!(m in first)) reason = join(reason, ref " がない")
       else {
         d = first[m]
-        if (status[d] == "done") continue
-        if (status[d] == "cancelled") reason = join(reason, ref " は取りやめ")
-        else if (url[d] != "") reason = join(reason, url[d] " の状態を確かめる")
+        if (url[d] != "") reason = join(reason, url[d] " の状態を確かめる")
+        else if (status[d] == "done") continue
+        else if (status[d] == "cancelled") reason = join(reason, ref " は取りやめ")
         else waiting = 1
       }
     }
@@ -204,7 +205,7 @@ function do_check(    i, k, m, n, s, p) {
       m = ref_number(blocked[i, k])
       if (m != "" && !(m in first)) report(i, "blocked-by の " blocked[i, k] " がない")
     }
-    # open/ の記録と起票前の下書きの見出しを検査する。
+    # 見出しは、これから使う記録だけを調べる。閉じた記録は書き換えない。
     if (s == "writing" || !(p == "open" || (p == "drafts" && url[i] == ""))) continue
     require(i, "概要 背景 完了チェックリスト 対象外 設計 未決定事項")
     if (kind[i] == "bugfix" || kind[i] == "feature") require(i, "現状 期待する状態")
