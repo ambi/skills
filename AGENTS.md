@@ -11,7 +11,7 @@ skill を変えるときは、変える skill と、それを名前やリンク�
 
 ## 写される内容の書き方
 
-`new-issue`、`work-on-issue`、`end-work` と `docs/development/` は、写した先で編集せずに使えるようにする。
+`new-issue`、`triage-issues`、`work-on-issue`、`end-work` と `docs/development/` は、写した先で編集せずに使えるようにする。
 開発文書には、特定のリポジトリの名前、コマンド、言語、注釈の記法に頼る規則を書かない。製品やツールの名前は、例として挙げるだけにする。
 
 skill は次のように書く。

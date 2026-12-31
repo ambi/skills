@@ -62,16 +62,22 @@ issue open/issue-9-none.md 'status: ready\nparent: issue-3\n'
 issue closed/issue-10-moved.md 'status: done\nissue-url: https://github.com/example/p/issues/43\n'
 issue open/issue-11-moved-ready.md 'status: ready\nissue-url: https://github.com/example/p/issues/44\n'
 issue open/issue-12-moved-dep.md 'status: ready\nblocked-by: [issue-10]\n'
+issue open/issue-13-urgent.md 'labels: [kind:bugfix, priority:p0]\nstatus: ready\n'
+issue open/issue-14-next.md 'labels: [kind:tooling, priority:p2, next]\nstatus: ready\n'
+issue open/issue-15-not-next.md 'labels: [group:next-release, priority:p2]\nstatus: ready\n'
 
 run ready
 exits ready 0
 has ready 'issue-4'
 has ready 'issue-3'
+has ready 'issue-13  p0  '
+has ready 'issue-14  p2 next  '
+has ready 'issue-15  p2  '
 lacks ready 'issue-5'
 lacks ready 'issue-8'
 lacks ready 'issue-11'
 order=$(printf '%s\n' "$out" | sed '/要確認/,$d' | grep -o '^issue-[0-9]*' | tr '\n' ' ')
-[ "$order" = 'issue-4 issue-3 issue-9 ' ] || fail "ready の順序: $order"
+[ "$order" = 'issue-13 issue-14 issue-4 issue-15 issue-3 issue-9 ' ] || fail "ready の順序: $order"
 check_part=$(printf '%s\n' "$out" | sed -n '/要確認/,$p' | grep -o '^issue-[0-9]*' | tr '\n' ' ')
 [ "$check_part" = 'issue-6 issue-7 issue-12 ' ] || fail "要確認: $check_part"
 
