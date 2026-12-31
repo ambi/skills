@@ -2,11 +2,11 @@
 
 1. **対象を決める**。利用者の指定から対象ディレクトリを決め、なければ作る。既存のディレクトリでは `AGENTS.md`、mise 設定、skills、マニフェストを確認する。
    新しい Git リポジトリとして用意する依頼では、対象が既存リポジトリのルートや配下にないことを確かめ、`git init -b <基準ブランチ>` を行う。`git init` だけの依頼はここで終える。既存リポジトリへの導入や、ディレクトリだけの用意では、すでにある Git の状態を保つ。
-2. **skills を写す**。作業管理から導入するなら、`new-issue`、`work-on-issue`、`end-work` を一緒に写す。三つは互いに参照している。ソフトウェアを開発するリポジトリなら、開発文書も写す。
+2. **skills を写す**。作業管理から導入するなら、`new-issue`、`triage-issues`、`work-on-issue`、`end-work` を一緒に写す。四つは互いに参照している。ソフトウェアを開発するリポジトリなら、開発文書も写す。
 
    ```sh
    mkdir -p <対象>/.agents/skills <対象>/docs/development
-   cp -R <clone>/skills/new-issue <clone>/skills/work-on-issue <clone>/skills/end-work <対象>/.agents/skills/
+   cp -R <clone>/skills/new-issue <clone>/skills/triage-issues <clone>/skills/work-on-issue <clone>/skills/end-work <対象>/.agents/skills/
    cp -R <clone>/docs/development/. <対象>/docs/development/
    ```
 
@@ -29,6 +29,8 @@
    | 基準ブランチ | `origin` のデフォルトブランチ | 基準ブランチ：`develop` |
    | ブランチ名 | `<type>/issue-<番号>-<短い名前>` | ブランチ名：`<利用者名>/<短い名前>` |
    | 状態の表し方 | `draft`、`ready`、`waiting` のラベル | 状態：GitHub Project の Status で表し、ラベルは付けない |
+   | 当面の目標 | open のマイルストーン一つ | 当面の目標：`docs/roadmap.md` の先頭の項目 |
+   | 次に着手する issue | `next` ラベル。3〜5 件 | 次に着手する issue：GitHub Project の「次」の列に 10 件まで |
    | ローカル issue | `issues/` に置き、Git では追跡しない | ローカル issue：Git で追跡する。`issues/drafts/` だけを除外する |
 4. **開発ツールを整える**。既存のツールと検査を残す。新規プロジェクトなら [mise.toml の雛形](../assets/mise.toml)から始め、ツールが未定なら雛形のまま使う。選んだツールと検査があれば、[開発ツールの整備手順](repository-tooling.md#手順)に従って書く。
 5. **ローカル issue の Git 管理を確かめる**。ローカル issue やリモート起票用の下書きを保存するなら、`.gitignore` に `/issues/` を加える。`AGENTS.md` でローカル issue を追跡すると決めたリポジトリでは、`/issues/drafts/` だけを加える。すでに追跡しているファイルを外す変更は、利用者に確かめる。

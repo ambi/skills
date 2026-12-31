@@ -6,6 +6,7 @@
 | 置き場所 | 内容 | 使い方 |
 | --- | --- | --- |
 | [`new-issue`](skills/new-issue/SKILL.md) | 作業を issue として登録する | リポジトリに写す |
+| [`triage-issues`](skills/triage-issues/SKILL.md) | open の issue 全体を見直し、次に着手する issue を選んで着手できる状態に整える | リポジトリに写す |
 | [`work-on-issue`](skills/work-on-issue/SKILL.md) | issue の着手から完了まで進める | リポジトリに写す |
 | [`end-work`](skills/end-work/SKILL.md) | 済んだ変更をコミットし、直接取り込みか Pull Request の作成まで進めて作業を終える | リポジトリに写す |
 | [`docs/development/`](docs/development/README.md) | 仕様、設計、実装、テストの判断に使う規則。写した先の `AGENTS.md` から参照する | 使うものをリポジトリに写す |
